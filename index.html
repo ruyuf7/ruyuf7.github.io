@@ -13,6 +13,8 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ruyuf7.github.io/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Ruyuf Almajnooni", "alternateName": "ريوف المجنوني", "jobTitle": "Data Scientist", "url": "https://ruyuf7.github.io/", "image": "https://ruyuf7.github.io/assets/og.png", "email": "mailto:ruyuf.fm@gmail.com", "address": {"@type": "PostalAddress", "addressCountry": "SA"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Umm Al-Qura University"}, "knowsAbout": ["Data Science", "Data Analysis", "Business Intelligence", "Power BI", "Tableau", "SQL", "Python", "Machine Learning", "RAG", "Agentic AI"], "knowsLanguage": ["ar", "en"], "sameAs": ["https://www.linkedin.com/in/reyouf-almajnooni", "https://github.com/ruyuf7"]}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23F5F5F5' stroke='%232A292A' stroke-width='2'/%3E%3Ctext x='16' y='21' font-family='Georgia,serif' font-weight='700' font-size='13' fill='%233F3D3E' text-anchor='middle'%3ERA%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -176,6 +178,16 @@ html[lang="ar"] .sh h2::before{--o:right}
 .proj .shot img{transition:transform 1s cubic-bezier(.2,.7,.2,1)}
 .mx dd{font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion: reduce){.hin>*,.hin .soc a,.hmono{opacity:1}.chips .c{opacity:1;transform:none}.sh h2::before{transform:none}}
+
+/* shorter hero with scroll cue */
+.herox{padding-block:0}
+.herox .hero{min-height:0;padding-block:88px 124px}
+.cue{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:2;width:28px;height:46px;border:1.5px solid rgba(236,236,234,.35);border-radius:16px;display:block;opacity:0;animation:fadein 1s 1.3s forwards}
+.cue span{position:absolute;left:50%;top:9px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#B8BDA9;animation:cue 1.8s 1.6s ease-in-out infinite}
+@keyframes cue{0%{transform:translateY(0);opacity:1}70%{transform:translateY(14px);opacity:0}100%{opacity:0}}
+.cue:hover{border-color:#B8BDA9}
+@media (max-width:980px){.herox .hero{padding-block:112px 72px}.cue{display:none}}
+@media (prefers-reduced-motion: reduce){.cue{opacity:1}}
 /* contact form */
 .cform{display:grid;gap:16px;background:#121418;border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:28px}
 .cform label{display:grid;gap:8px;font-size:14px;color:#ECECEA;font-weight:500}
@@ -409,7 +421,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
   <a class="brand" href="#top"><span class="mono">R<i>A</i></span><span data-i18n="name">Ruyuf Almajnooni</span></a>
   <div class="links">
     <a href="#work" data-i18n="nav_work">Work</a>
-    <a href="#process" data-i18n="nav_process">How I work</a>
     <a href="#experience" data-i18n="nav_exp">Experience</a>
     <a href="#skills" data-i18n="nav_skills">Skills</a>
     <a href="#contact" data-i18n="nav_contact">Contact</a>
@@ -437,6 +448,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
     <div class="soc"><a href="https://github.com/ruyuf7" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg></a><a href="https://www.linkedin.com/in/reyouf-almajnooni" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.050 3.77-2.050 4.03 0 4.77 2.6 4.77 6v5.45h-4v-4.83c0-1.15-.02-2.64-1.6-2.64-1.62 0-1.86 1.25-1.86 2.55v4.92h-4z"/></svg></a><a href="mailto:ruyuf.fm@gmail.com" class="cpmail" aria-label="Copy email: ruyuf.fm@gmail.com" title="ruyuf.fm@gmail.com"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></a><a href="https://drive.google.com/file/d/1DJHXLahUkWskGpg3IzuZ-cbhnHbcF_p3/view" target="_blank" rel="noopener" aria-label="CV" title="CV"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></a></div>
   </div>
 </div>
+<a class="cue" href="#work" aria-label="Scroll to work"><span></span></a>
 </section>
 
 <section id="work" class="alt"><div class="wrap">
@@ -497,18 +509,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
   </div>
 </div></section>
 
-<section id="process"><div class="wrap">
-  <div class="sh reveal"><h2 data-i18n="h_process">How I work</h2><p data-i18n="process_sub">The same steps, whether the output is a dashboard or an AI agent.</p></div>
-  <div class="steps">
-    <div class="step reveal"><h3 data-i18n="s1_t">Understand the question</h3><p data-i18n="s1_d">Start from the decision the analysis should support.</p></div>
-    <div class="step reveal"><h3 data-i18n="s2_t">Explore</h3><p data-i18n="s2_d">Check the grain, duplicates, missing values and coverage first.</p></div>
-    <div class="step reveal"><h3 data-i18n="s3_t">Clean & validate</h3><p data-i18n="s3_d">Fix the data and confirm the numbers before and after.</p></div>
-    <div class="step reveal"><h3 data-i18n="s4_t">Analyze & measure</h3><p data-i18n="s4_d">Pick the right measure, like the median when outliers distort the mean.</p></div>
-    <div class="step reveal"><h3 data-i18n="s5_t">Show & decide</h3><p data-i18n="s5_d">Show what matters, with the limits of the data stated clearly.</p></div>
-  </div>
-</div></section>
-
-<section id="experience" class="alt"><div class="wrap">
+<section id="experience"><div class="wrap">
   <div class="sh reveal"><h2 data-i18n="h_exp">Experience</h2><p data-i18n="exp_sub">Real data, real stakeholders.</p></div>
   <div class="jobs">
     <div class="job reveal"><span class="when" data-i18n="j1_w">Apr – Jun 2026</span><div><h3 data-i18n="j1_t">Data Analyst · Seasonal</h3><p class="co"><img class="lg lg-ik" src="assets/logo-ikram.png" alt="" width="29" height="32"><span data-i18n="j1_c">Ekram Al-Daif Company</span></p><ul>
@@ -522,7 +523,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
   </div>
 </div></section>
 
-<section id="skills"><div class="wrap">
+<section id="skills" class="alt"><div class="wrap">
   <div class="sh reveal"><h2 data-i18n="h_skills">Skills & education</h2><p data-i18n="skills_sub">From spreadsheets to agents.</p></div>
   <div class="grid2 eg">
     <div class="box edubox reveal">
