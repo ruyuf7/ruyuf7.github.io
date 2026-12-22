@@ -331,7 +331,7 @@ html[dir="rtl"] .mx dd{text-align:right}
 .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 26px}
 .box h3{font-size:16px;font-weight:600;margin-bottom:14px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.c{font-size:13.5px;padding:5px 13px;border-radius:20px;border:1px solid var(--line);color:var(--muted)}
+.c{font-size:13.5px;padding:5px 13px;border-radius:20px;border:1px solid transparent;background:var(--soft);color:var(--fg)}
 .c.u{background:var(--soft);border-color:transparent;color:var(--accent);font-weight:500}
 .key{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--muted);margin-top:-30px;margin-bottom:30px}
 .key i{width:14px;height:14px;border-radius:50%;background:var(--soft);border:1px solid var(--accent)}
@@ -524,7 +524,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 
 <section id="skills"><div class="wrap">
   <div class="sh reveal"><h2 data-i18n="h_skills">Skills & education</h2><p data-i18n="skills_sub">From spreadsheets to agents.</p></div>
-  <p class="key"><i></i><span data-i18n="chip_key">Highlighted: used in a project or job on this page.</span></p>
   <div class="grid2 eg">
     <div class="box edubox reveal">
       <h3 data-i18n="edu_h">Education & training</h3>
@@ -537,10 +536,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
       </div>
     </div>
     <div class="col skcol">
-      <div class="box reveal"><h3 data-i18n="sk1">Data Analysis & BI</h3><div class="chips"><span class="c u">Power BI</span><span class="c u">DAX</span><span class="c u">Power Query</span><span class="c u">Excel</span><span class="c u">Tableau</span><span class="c u">SQL</span><span class="c u">KPI reporting</span><span class="c u">Report automation</span><span class="c u">Data quality</span><span class="c u">Statistical analysis</span><span class="c u">Survey design</span></div></div>
-      <div class="box reveal"><h3 data-i18n="sk2">Programming & Big Data</h3><div class="chips"><span class="c u">Python</span><span class="c u">pandas</span><span class="c">NumPy</span><span class="c">PySpark</span><span class="c">Hadoop (HDFS)</span><span class="c">Docker</span><span class="c">REST APIs</span><span class="c">Git</span><span class="c">GitHub</span><span class="c u">Firebase</span></div></div>
-      <div class="box reveal"><h3 data-i18n="sk3">AI & Machine Learning</h3><div class="chips"><span class="c u">RAG</span><span class="c u">LLMs</span><span class="c u">AI agents</span><span class="c u">LangChain</span><span class="c u">ChromaDB</span><span class="c">Machine Learning</span><span class="c">Deep Learning</span><span class="c">NLP</span><span class="c">Scikit-learn</span><span class="c">TensorFlow</span><span class="c">PyTorch</span></div></div>
-      <div class="box reveal"><h3 data-i18n="sk4">Ways of working</h3><div class="chips"><span class="c u">Executive report writing</span><span class="c">Cross-functional collaboration</span><span class="c">Problem solving</span><span class="c">Agile</span></div></div>
+      <div class="box reveal"><h3 data-i18n="sk1">Data Analysis & BI</h3><div class="chips"><span class="c">Power BI</span><span class="c">DAX</span><span class="c">Power Query</span><span class="c">Excel</span><span class="c">Tableau</span><span class="c">SQL</span><span class="c">KPI reporting</span><span class="c">Report automation</span><span class="c">Data quality</span><span class="c">Statistical analysis</span><span class="c">Survey design</span></div></div>
+      <div class="box reveal"><h3 data-i18n="sk2">Programming & Big Data</h3><div class="chips"><span class="c">Python</span><span class="c">pandas</span><span class="c">NumPy</span><span class="c">PySpark</span><span class="c">Hadoop (HDFS)</span><span class="c">Docker</span><span class="c">REST APIs</span><span class="c">Git</span><span class="c">GitHub</span><span class="c">Firebase</span></div></div>
+      <div class="box reveal"><h3 data-i18n="sk3">AI & Machine Learning</h3><div class="chips"><span class="c">RAG</span><span class="c">LLMs</span><span class="c">AI agents</span><span class="c">LangChain</span><span class="c">ChromaDB</span><span class="c">Machine Learning</span><span class="c">Deep Learning</span><span class="c">NLP</span><span class="c">Scikit-learn</span><span class="c">TensorFlow</span><span class="c">PyTorch</span></div></div>
+      <div class="box reveal"><h3 data-i18n="sk4">Ways of working</h3><div class="chips"><span class="c">Executive report writing</span><span class="c">Cross-functional collaboration</span><span class="c">Problem solving</span><span class="c">Agile</span></div></div>
     </div>
   </div>
 </div></section>
@@ -607,7 +606,7 @@ j2_t:"محللة بيانات · تدريب تعاوني",j2_c:"مؤشرات ل�
 j2_1:"طورت أكثر من 20 داشبورد Power BI و30 تقريراً تحليلياً لجهات حكومية في مشاريع استشارية للحج والعمرة.",
 j2_2:"أتمتت التقارير الدورية بـ SQL و Excel و Power Query، مما قلل العمل اليدوي في إعدادها.",
 j2_3:"صممت استبيانات، وأجريت فحوصات جودة البيانات والتحليل الإحصائي على الردود التي جمعتها الفرق الميدانية.",
-h_skills:"المهارات والتعليم",skills_sub:"من الجداول إلى الوكلاء الأذكياء.",chip_key:"المميّزة: استخدمتها في مشروع أو وظيفة في هذه الصفحة.",
+h_skills:"المهارات والتعليم",skills_sub:"من الجداول إلى الوكلاء الأذكياء.",
 sk1:"تحليل البيانات و BI",sk2:"البرمجة والبيانات الضخمة",sk3:"الذكاء الاصطناعي وتعلم الآلة",
 sk4:"أسلوب العمل",edu_h:"التعليم والتدريب",e1_t:"بكالوريوس علم البيانات",e1_s:"جامعة أم القرى · امتياز مع مرتبة الشرف",
 e2_t:"معسكر Agentic AI (280 ساعة)",e2_w:"أغسطس – أكتوبر 2026",e3_t:"Data Analyst in Power BI (50 ساعة)",e3_w:"يونيو 2026",
