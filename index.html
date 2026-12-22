@@ -95,15 +95,17 @@ html[lang="ar"] .hmono{right:auto;left:-4vw}
 /* project stack */
 .stack{display:grid;gap:36px;margin-top:8px}
 .proj{scroll-margin-top:90px}
-.proj-in{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:30px 36px 36px;box-shadow:0 30px 60px -40px rgba(28,31,36,.35);transform-origin:50% 0;will-change:transform}
+.proj-in{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:26px 30px 30px;box-shadow:0 30px 60px -40px rgba(28,31,36,.35);transform-origin:50% 0;will-change:transform}
 .proj-top{display:flex;align-items:baseline;gap:10px;margin-bottom:22px}
 .pnum{font:600 15px/1 var(--font);color:var(--accent);letter-spacing:.06em}
 .ptot{font-size:13px;color:var(--muted)}
 .pline{flex:1;height:1px;background:var(--line);align-self:center}
-.proj-g{display:grid;grid-template-columns:7fr 5fr;gap:44px;align-items:center}
-.proj:nth-child(even) .proj-g{grid-template-columns:5fr 7fr}
+.proj-g{display:grid;grid-template-columns:3fr 2fr;gap:36px;align-items:center}
+.proj:nth-child(even) .proj-g{grid-template-columns:2fr 3fr}
 .proj:nth-child(even) .shot{order:2}
-.proj .shot img{aspect-ratio:16/10}
+.proj .shot img{aspect-ratio:auto;height:auto;object-fit:contain;background:#fff}
+.proj .shot:hover img{transform:none}
+.proj .shot{box-shadow:0 20px 40px -28px rgba(28,31,36,.45)}
 .proj-b{display:flex;flex-direction:column}
 .proj-b .pn{font-size:clamp(24px,2.4vw,30px);margin-top:12px}
 .proj-b .desc{font-size:15.5px}
