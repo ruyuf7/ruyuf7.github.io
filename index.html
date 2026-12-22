@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruyuf Almajnooni · Data Scientist</title>
+<meta name="description" content="Ruyuf Almajnooni: Data Scientist, BI and Agentic AI. Data Science graduate turning data into decisions.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ruyuf7.github.io/">
+<meta property="og:title" content="Ruyuf Almajnooni · Data Scientist">
+<meta property="og:description" content="Data Scientist, BI and Agentic AI. Projects in Tableau, Power BI, Python and multi-agent AI.">
+<meta property="og:image" content="https://ruyuf7.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23F5F5F5' stroke='%232A292A' stroke-width='2'/%3E%3Ctext x='16' y='21' font-family='Georgia,serif' font-weight='700' font-size='13' fill='%233F3D3E' text-anchor='middle'%3ERA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F6F4;--bg2:#ECEDE8;--card:#FFFFFF;--fg:#2A292A;--muted:#62645E;--line:#DFE0DA;
+  --accent:#666D5A;--accent2:#9DA190;--soft:#E8EAE1;--ink:#1C1F24;
+  --font:'Readex Pro',system-ui,sans-serif;--shadow:0 18px 40px -24px rgba(28,31,36,.25);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#1C1F24;--bg2:#22262C;--card:#272B31;--fg:#ECECEA;--muted:#A5A89F;--line:#353A42;--accent:#B8BDA9;--accent2:#9DA190;--soft:#30352E;--ink:#15171B;--shadow:0 18px 40px -24px rgba(0,0,0,.7)}
+}
+:root[data-theme="dark"]{--bg:#1C1F24;--bg2:#22262C;--card:#272B31;--fg:#ECECEA;--muted:#A5A89F;--line:#353A42;--accent:#B8BDA9;--accent2:#9DA190;--soft:#30352E;--ink:#15171B;--shadow:0 18px 40px -24px rgba(0,0,0,.7)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-weight:400;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1140px;margin:0 auto;padding-inline:24px}
+::selection{background:var(--soft)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.scrolled,header.open{border-color:var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px}
+.mono{direction:ltr;width:36px;height:36px;border-radius:50%;background:#F5F5F5;border:2px solid #2A292A;color:#3F3D3E;display:flex;align-items:center;justify-content:center;font:700 14px "Playfair Display",Georgia,serif;letter-spacing:-.06em}
+.mono i{font-style:normal;color:#9DA190}
+.links{display:flex;gap:2px;font-size:14.5px}
+.links a{padding:8px 12px;border-radius:10px;color:var(--muted);transition:color .2s,background .2s}
+.links a:hover{color:var(--fg)}
+.links a.on{color:var(--accent);background:var(--soft)}
+.tools{display:flex;gap:8px}
+.ib{height:38px;min-width:38px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:500 13px var(--font);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.ib:hover{border-color:var(--accent);color:var(--accent)}
+#menu{display:none}
+.mnav{display:none}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:12px;font-weight:500;font-size:15px;border:0;cursor:pointer;transition:transform .2s,background .2s}
+.btn.primary{background:var(--fg);color:var(--bg)}
+.btn.primary:hover{transform:translateY(-2px);background:var(--accent)}
+.btn.ghost{border:1px solid var(--line);background:var(--card)}
+.btn.ghost:hover{border-color:var(--accent)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,820px);gap:56px;align-items:center;padding-block:72px 96px;min-height:calc(100dvh - 68px)}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--accent);background:var(--soft);padding:6px 14px;border-radius:30px;font-weight:500}
+.dot{width:8px;height:8px;border-radius:50%;background:#3DAE68;box-shadow:0 0 0 0 rgba(61,174,104,.55);animation:pulse 2.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px transparent}}
+h1{font-size:clamp(44px,6.4vw,78px);font-weight:600;line-height:1.05;letter-spacing:-.025em;margin-top:22px}
+html[lang="ar"] h1{letter-spacing:0;line-height:1.2}
+h1 em{font-style:normal;color:var(--accent)}
+.role{font-size:clamp(18px,2vw,22px);font-weight:500;margin-top:14px}
+.intro{color:var(--muted);font-size:17px;max-width:520px;margin-top:14px;font-weight:300}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.cv{display:inline-block;margin-top:18px;font-size:14px;color:var(--muted);border-bottom:1px solid var(--line)}
+.cv:hover{color:var(--accent);border-color:var(--accent)}
+
+
+/* dark hero (matches the PDF cover) */
+.herox,header:not(.scrolled):not(.open){--bg:#1C1F24;--bg2:#22262C;--card:#272B31;--fg:#ECECEA;--muted:#A9ABA3;--line:#353A42;--accent:#B8BDA9;--soft:#30352E;color:var(--fg)}
+header:not(.scrolled):not(.open){background:#1C1F24}
+.herox{position:relative;overflow:hidden;background:#1C1F24}
+.herox .hero{position:relative;z-index:1}
+.hgrid{position:absolute;inset:0;background-image:linear-gradient(rgba(184,189,169,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(184,189,169,.07) 1px,transparent 1px);background-size:46px 46px;-webkit-mask-image:linear-gradient(200deg,#000 0%,transparent 65%);mask-image:linear-gradient(200deg,#000 0%,transparent 65%);pointer-events:none}
+.hmono{position:absolute;right:-4vw;top:50%;transform:translateY(-50%);font:700 clamp(260px,40vw,620px)/1 "Playfair Display",Georgia,serif;letter-spacing:-.08em;color:transparent;-webkit-text-stroke:1px rgba(184,189,169,.24);pointer-events:none;user-select:none;direction:ltr}
+html[lang="en"] .herox h1{font-family:"Playfair Display",Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1}
+html[lang="en"] .herox h1 em{font-style:italic;font-weight:500}
+.herox h1 em{color:#B8BDA9}
+html[lang="ar"] .hmono{right:auto;left:-4vw}
+@media (max-width:760px){.hmono{font-size:64vw;right:-10vw;top:auto;bottom:-4vw;transform:none;opacity:.6}html[lang="ar"] .hmono{right:auto;left:-10vw}}
+.btn.cvb svg{margin-inline-end:6px;vertical-align:-2px}
+.links a.navcv{border:1px solid var(--line);color:var(--fg)}
+
+/* project stack */
+.stack{display:grid;gap:36px;margin-top:8px}
+.proj{scroll-margin-top:90px}
+.proj-in{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:30px 36px 36px;box-shadow:0 30px 60px -40px rgba(28,31,36,.35);transform-origin:50% 0;will-change:transform}
+.proj-top{display:flex;align-items:baseline;gap:10px;margin-bottom:22px}
+.pnum{font:600 15px/1 var(--font);color:var(--accent);letter-spacing:.06em}
+.ptot{font-size:13px;color:var(--muted)}
+.pline{flex:1;height:1px;background:var(--line);align-self:center}
+.proj-g{display:grid;grid-template-columns:7fr 5fr;gap:44px;align-items:center}
+.proj:nth-child(even) .proj-g{grid-template-columns:5fr 7fr}
+.proj:nth-child(even) .shot{order:2}
+.proj .shot img{aspect-ratio:16/10}
+.proj-b{display:flex;flex-direction:column}
+.proj-b .pn{font-size:clamp(24px,2.4vw,30px);margin-top:12px}
+.proj-b .desc{font-size:15.5px}
+.proj-b .mx{margin-top:20px}
+.proj-b .mx dd{font-size:24px}
+.proj-b .tags{margin-top:18px}
+.proj-b .links2{margin-top:20px}
+@media (min-width:901px) and (min-height:720px){
+  .stack{gap:0}
+  .proj{position:sticky;top:calc(84px + (var(--i) - 1) * 14px);padding-bottom:48px}
+  .proj-in{transform:scale(var(--sc,1));filter:brightness(var(--br,1));min-height:min(640px,calc(100vh - 150px));display:flex;flex-direction:column}
+  .proj-g{flex:1}
+}
+@media (max-width:900px){.proj-in{padding:20px 18px 24px;border-radius:22px}.proj-g,.proj:nth-child(even) .proj-g{grid-template-columns:1fr;gap:22px}.proj:nth-child(even) .shot{order:0}}
+.ptitle{display:flex;align-items:center;gap:14px;margin-top:14px}
+.ptitle .pn{margin-top:0}
+.plogo{flex:none;width:46px;height:46px;border-radius:14px;overflow:hidden;display:grid;place-items:center}
+.plogo img{width:100%;height:100%;display:block}
+.plogo.dark{background:#0E1322;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.plogo.dark img{width:120%;height:120%}
+.proj:target .proj-in{animation:flash 1.6s ease}
+/* pillars */
+.pillars{display:grid;gap:14px}
+.pillar{display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:var(--shadow);transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s}
+.pillar:nth-child(2){margin-inline-start:28px}
+.pillar:nth-child(3){margin-inline-start:56px}
+.pillar:hover{transform:translateX(calc(var(--s,1)*-6px));border-color:var(--accent)}
+html[dir="rtl"] .pillar{--s:-1}
+.pi{width:52px;height:52px;border-radius:14px;background:var(--soft);color:var(--accent);display:grid;place-items:center}
+.pillar h3{font-size:17px;font-weight:600}
+.pillar p{font-size:14px;color:var(--muted);margin-top:2px}
+.pillar .st{margin-top:4px}
+.pillar .st b{display:block;width:fit-content;font-size:22px;font-weight:600;color:var(--fg);letter-spacing:-.02em;direction:ltr;unicode-bidi:isolate}
+.pt{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pt span{font-size:12px;padding:2px 10px;border-radius:20px;background:var(--bg2);color:var(--muted)}
+
+/* sections */
+section{padding-block:96px}
+.alt{background:var(--bg2)}
+.sh{margin-bottom:48px;max-width:640px}
+.sh h2{font-size:clamp(30px,3.6vw,44px);font-weight:600;letter-spacing:-.02em;line-height:1.15}
+html[lang="ar"] .sh h2{letter-spacing:0}
+.sh h2::before{content:"";display:block;width:44px;height:4px;border-radius:4px;background:var(--accent);margin-bottom:18px}
+.sh p{color:var(--muted);margin-top:10px;font-size:16.5px;font-weight:300}
+
+/* showcase */
+.show{display:grid;grid-template-columns:280px 1fr;gap:40px;align-items:start}
+.show>*{min-width:0}
+.tabs{display:flex;flex-direction:column;gap:8px;position:sticky;top:100px}
+.tab{position:relative;display:block;text-align:start;padding:16px 18px 18px;border-radius:14px;border:1px solid transparent;background:none;color:var(--muted);cursor:pointer;font:inherit;overflow:hidden;transition:background .25s,color .25s,border-color .25s}
+.tab:hover{color:var(--fg);background:color-mix(in srgb,var(--card) 60%,transparent)}
+.tab.on{color:var(--fg);background:var(--card);border-color:var(--line);box-shadow:var(--shadow)}
+.tt{display:block;font-weight:600;font-size:16.5px;line-height:1.35}
+.ty{display:block;font-size:13px;margin-top:3px}
+.tab.on .ty{color:var(--accent)}
+.tbar{position:absolute;bottom:0;inset-inline-start:0;height:3px;width:0;background:var(--accent)}
+.tab.on .tbar{animation:fill var(--dur,7s) linear forwards}
+.show.paused .tab.on .tbar{animation:none;width:100%}
+@keyframes fill{to{width:100%}}
+.pstage{display:grid;grid-template-columns:minmax(0,1fr)}
+.panel{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1),visibility 0s .5s}
+.panel.on{opacity:1;visibility:visible;transform:none;transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.shot{position:relative;display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card);box-shadow:var(--shadow);cursor:zoom-in}
+.shot img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.shot:hover img{transform:scale(1.025)}
+.chip{position:absolute;top:14px;inset-inline-start:14px;font-size:12.5px;font-weight:500;background:color-mix(in srgb,var(--ink) 78%,transparent);color:#fff;padding:4px 12px;border-radius:20px;backdrop-filter:blur(6px)}
+.zoom{position:absolute;top:14px;inset-inline-end:14px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--ink) 78%,transparent);color:#fff;font-size:14px;opacity:0;transition:opacity .25s}
+.shot:hover .zoom{opacity:1}
+.punch{font-size:clamp(20px,2.2vw,27px);font-weight:600;line-height:1.4;margin-top:24px;max-width:620px}
+.punch strong{color:var(--accent);font-weight:700}
+.mine{font-size:14.5px;color:var(--muted);margin-top:10px;border-inline-start:3px solid var(--accent);padding-inline-start:12px;font-weight:300}
+.pmeta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12.5px;padding:3px 11px;border-radius:20px;border:1px solid var(--line);color:var(--muted)}
+.go{font-weight:500;font-size:15px;color:var(--accent);display:inline-flex;gap:6px;align-items:center}
+.go:hover{text-decoration:underline}
+
+/* projects */
+.plead .shot.wide img{aspect-ratio:16/9}
+.lead-b{display:grid;grid-template-columns:7fr 4fr;gap:56px;margin-top:32px}
+.badge{display:inline-block;align-self:flex-start;font-size:12.5px;font-weight:500;color:var(--accent);background:var(--soft);padding:3px 12px;border-radius:20px}
+.pn{font-size:26px;font-weight:600;letter-spacing:-.01em;line-height:1.25;margin-top:12px}
+.pn.big3{font-size:clamp(28px,3.2vw,38px)}
+.pn.sm{font-size:19px;margin-top:10px}
+html[lang="ar"] .pn{letter-spacing:0}
+.sub2{color:var(--muted);font-size:17px;margin-top:4px}
+.desc{color:var(--muted);margin-top:14px;font-size:16px;font-weight:300;max-width:62ch}
+.role2{font-size:14px;color:var(--muted);margin-top:14px;font-weight:300}
+.role2 .rl{font-weight:500;color:var(--fg)}
+.rn{display:block;margin-top:2px;opacity:.85}
+.links2{display:flex;gap:8px;margin-top:24px}
+.ghb{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);transition:border-color .2s,color .2s}
+.ghb:hover{border-color:var(--accent);color:var(--accent)}
+.mx{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.mx div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.mx dt{font-size:13px;color:var(--muted);line-height:1.35;margin-top:4px;font-weight:300}
+.mx dd{font-size:26px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--fg);direction:ltr;text-align:start}
+html[dir="rtl"] .mx dd{text-align:right}
+.lead-r .mx{grid-template-columns:1fr;gap:22px;margin-top:0}
+.lead-r .mx dd{font-size:clamp(30px,3vw,40px)}
+.lead-r .tags{margin-top:26px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:80px}
+.card{display:flex;flex-direction:column}
+.card .shot img{aspect-ratio:16/10}
+.card-b{display:flex;flex-direction:column;flex:1;margin-top:26px}
+.card .tags{margin-top:22px}
+.card .links2{margin-top:auto;padding-top:24px}
+.mh{font-size:20px;font-weight:600}
+[id^="p-"]{scroll-margin-top:90px}
+.elink{display:flex !important;width:fit-content;align-items:center;gap:6px;margin-top:8px;font-size:13px !important;font-weight:500;color:var(--accent) !important;background:var(--soft);padding:3px 11px;border-radius:20px;transition:transform .2s}
+.elink:hover{transform:translateY(-1px)}
+.feat{display:grid;grid-template-columns:6fr 5fr;gap:48px;align-items:center;margin-top:88px;margin-bottom:88px}
+.feat .shot img{aspect-ratio:16/10}
+.feat-b{display:flex;flex-direction:column}
+.feat-b .badge{align-self:flex-start}
+.plead:target,.card:target,.feat:target{animation:flash 1.6s ease}
+@keyframes flash{0%,40%{box-shadow:0 0 0 4px var(--soft);border-radius:18px}100%{box-shadow:0 0 0 0 transparent}}
+/* process */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 20px;position:relative;transition:transform .3s,border-color .3s}
+.step:hover{transform:translateY(-4px);border-color:var(--accent)}
+.step::before{counter-increment:s;content:"0" counter(s);font-size:13px;font-weight:600;color:var(--accent);background:var(--soft);border-radius:20px;padding:2px 10px}
+.step h3{font-size:16.5px;font-weight:600;margin-top:14px}
+.step p{font-size:14px;color:var(--muted);margin-top:6px;font-weight:300}
+
+/* experience */
+.note{font-size:13.5px;color:var(--muted);margin-top:6px}
+.jobs{display:grid;gap:18px}
+.job{display:grid;grid-template-columns:auto 1fr;gap:24px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 28px}
+.when{font-size:13.5px;font-weight:500;color:var(--accent);background:var(--soft);border-radius:10px;padding:6px 12px;height:max-content;white-space:nowrap;unicode-bidi:isolate}
+.job h3{font-size:19px;font-weight:600}
+.job .co{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--accent);font-weight:500;margin-top:8px}
+.job .lg{height:32px;width:auto;display:block}
+.job .dk{display:none}
+:root[data-theme="dark"] .job .lt{display:none}:root[data-theme="dark"] .job .dk{display:block}:root[data-theme="dark"] .lg-ik{filter:brightness(1.7) saturate(.8)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .job .lt{display:none}:root:not([data-theme="light"]) .job .dk{display:block}:root:not([data-theme="light"]) .lg-ik{filter:brightness(1.7) saturate(.8)}}
+.job ul{list-style:none;margin-top:12px;display:grid;gap:8px}
+.job li{position:relative;padding-inline-start:18px;color:var(--muted);font-size:15px;font-weight:300}
+.job li::before{content:"";position:absolute;inset-inline-start:0;top:.68em;width:7px;height:7px;border-radius:50%;background:var(--accent2)}
+
+/* skills */
+.grid2{display:grid;grid-template-columns:1.1fr .9fr;gap:22px}
+.col{display:grid;gap:22px;align-content:start}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 26px}
+.box h3{font-size:16px;font-weight:600;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.c{font-size:13.5px;padding:5px 13px;border-radius:20px;border:1px solid var(--line);color:var(--muted)}
+.c.u{background:var(--soft);border-color:transparent;color:var(--accent);font-weight:500}
+.key{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--muted);margin-top:-30px;margin-bottom:30px}
+.key i{width:14px;height:14px;border-radius:50%;background:var(--soft);border:1px solid var(--accent)}
+.edu{display:grid;gap:0}
+.ei{display:flex;justify-content:space-between;gap:16px;padding-block:14px;border-bottom:1px dashed var(--line)}
+.ei:first-of-type{padding-top:0}
+.ei:last-child{border:0;padding-bottom:0}
+.ei b{display:block;font-weight:600;font-size:15.5px}
+.ei span{font-size:13.5px;color:var(--muted)}
+.ei .yr{white-space:nowrap;color:var(--accent);font-weight:500;unicode-bidi:isolate}
+
+/* contact */
+.contact{background:var(--ink);color:#ECECEA}
+:root[data-theme="dark"] .contact{background:var(--bg2)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .contact{background:var(--bg2)}}
+.ct{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:end}
+.big{font-size:clamp(38px,5.4vw,64px);font-weight:600;line-height:1.1;letter-spacing:-.02em}
+html[lang="ar"] .big{letter-spacing:0;line-height:1.3}
+.big span{color:#B8BDA9}
+.lead{color:#A5A89F;font-size:17px;margin-top:14px;font-weight:300}
+.mailrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:28px}
+.mail{font-size:clamp(20px,2.4vw,28px);font-weight:600;color:#B8BDA9;word-break:break-all}
+.copy{border:1px solid rgba(255,255,255,.2);background:transparent;color:#ECECEA;border-radius:10px;padding:7px 14px;font:500 13px var(--font);cursor:pointer}
+.copy:hover{border-color:#B8BDA9}
+.cl{display:grid}
+.cl a{display:flex;justify-content:space-between;padding:16px 4px;border-bottom:1px solid rgba(255,255,255,.14);font-weight:500;transition:color .2s,padding .3s}
+.cl a:hover{color:#B8BDA9;padding-inline-start:12px}
+footer{padding-block:28px;font-size:13.5px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+/* lightbox, reveal */
+.lb{position:fixed;inset:0;z-index:50;background:rgba(20,22,26,.9);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.lb.on{display:flex}
+.lb img{max-width:min(1400px,100%);max-height:88vh;border-radius:12px;background:#fff}
+.lb button{position:absolute;top:16px;inset-inline-end:16px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-size:20px;cursor:pointer}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+@media (max-width:980px){
+  .links{display:none}
+  #menu{display:inline-flex}
+  header.open .mnav{display:grid;gap:4px;padding:8px 0 16px}
+  .mnav a{padding:12px 14px;border-radius:10px;color:var(--muted)}
+  .mnav a.on,.mnav a:hover{color:var(--accent);background:var(--soft)}
+  .hero{grid-template-columns:1fr;min-height:0;padding-block:48px 64px;gap:40px}
+  .pillar:nth-child(n){margin-inline-start:0}
+  .show{grid-template-columns:1fr;gap:18px}
+  .tabs{flex-direction:row;overflow-x:auto;position:static;scrollbar-width:none;margin-inline:-24px;padding-inline:24px}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:0 0 auto;padding:10px 16px 12px}
+  .ty{display:none}
+  .steps{grid-template-columns:1fr 1fr}
+  .grid2,.ct,.lead-b,.pair,.feat{grid-template-columns:1fr}
+  .feat{gap:24px;margin-block:56px}
+  .lead-b{gap:28px}
+  .lead-r .mx{grid-template-columns:repeat(3,1fr)}
+  .lead-r .mx dd{font-size:26px}
+  .pair{gap:64px;margin-top:64px}
+  section{padding-block:72px}
+}
+@media (max-width:560px){
+  .wrap{padding-inline:16px}
+  .tabs{margin-inline:-16px;padding-inline:16px}
+  .steps{grid-template-columns:1fr}
+  .job{grid-template-columns:1fr;gap:12px;padding:22px}
+  .ei{flex-direction:column;gap:2px}
+  .pillar{grid-template-columns:44px 1fr;padding:18px}
+  .pi{width:44px;height:44px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+  <a class="brand" href="#top"><span class="mono">R<i>A</i></span><span data-i18n="name">Ruyuf Almajnooni</span></a>
+  <div class="links">
+    <a href="#work" data-i18n="nav_work">Work</a>
+    <a href="#process" data-i18n="nav_process">How I work</a>
+    <a href="#experience" data-i18n="nav_exp">Experience</a>
+    <a href="#skills" data-i18n="nav_skills">Skills</a>
+    <a href="#contact" data-i18n="nav_contact">Contact</a>
+    <a class="navcv" href="https://drive.google.com/file/d/1DJHXLahUkWskGpg3IzuZ-cbhnHbcF_p3/view" target="_blank" rel="noopener" data-i18n="nav_cv">CV ↓</a>
+  </div>
+  <div class="tools">
+    <button class="ib" id="lang" aria-label="Switch language">عربي</button>
+    <button class="ib" id="theme" aria-label="Toggle theme"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    <button class="ib" id="menu" aria-label="Menu" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</nav><div class="mnav" id="mnav"></div></div></header>
+
+<main id="top">
+<section class="herox"><div class="hgrid" aria-hidden="true"></div><div class="hmono" aria-hidden="true">RA</div>
+<div class="wrap hero">
+  <div class="reveal">
+    <span class="kicker"><span class="dot"></span><span data-i18n="status">Open to work · Saudi Arabia</span></span>
+    <h1 data-i18n="hello">Ruyuf <em>Almajnooni</em></h1>
+    <p class="role" data-i18n="role">Data Scientist · BI · Agentic AI</p>
+    <p class="intro" data-i18n="intro">Data Science graduate from Umm Al-Qura University. As a data analyst I delivered 25+ Power BI dashboards and 30+ reports, and I build Arabic RAG and multi-agent AI systems.</p>
+    <div class="cta">
+      <a class="btn primary" href="#work" data-i18n="cta_work">See my work</a>
+      <a class="btn ghost cvb" href="https://drive.google.com/file/d/1DJHXLahUkWskGpg3IzuZ-cbhnHbcF_p3/view" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span data-i18n="cv">Download CV</span></a>
+    </div>
+    <a class="cv" href="#contact" data-i18n="cta_contact">Get in touch</a>
+  </div>
+</div>
+</section>
+
+<section id="work" class="alt"><div class="wrap">
+  <div class="sh reveal"><h2 data-i18n="h_work">Selected work</h2><p data-i18n="work_sub">From raw data to a decision.</p></div>
+  <div class="stack">
+  <article class="proj" id="p-murshid" style="--i:1"><div class="proj-in">
+    <div class="proj-top"><span class="pnum">01</span><span class="ptot">/ 04</span><span class="pline"></span></div>
+    <div class="proj-g">
+      <button class="shot" type="button"><img alt="Murshid academic advisor landing page" loading="lazy" src="assets/murshid.jpg"/><span class="zoom">⤢</span></button>
+      <div class="proj-b">
+<span class="badge" data-i18n="ty3">Graduation project</span>
+<div class="ptitle"><span class="plogo"><img src="assets/logo-murshid.svg" alt="Murshid logo" width="46" height="46"></span><h3 class="pn" data-i18n="p3_t">Murshid</h3></div>
+<p class="desc" data-i18n="p3_d">An Arabic multi-agent academic advisor that answers students' study-plan and regulation questions, using their records for personalized GPA, credit and course guidance.</p>
+<p class="role2"><span class="rl" data-i18n="myrole">My role:</span> <span data-i18n="p3_r">extracted, validated and structured the knowledge base, built the data publishing pipeline and the knowledge agent, and tested the system.</span><span class="rn" data-i18n="teamnote">Team project. The numbers below are the team's results.</span></p>
+<dl class="mx"><div><dt data-i18n="p3_m1">documents in the knowledge base</dt><dd>376</dd></div><div><dt data-i18n="p3_m2">top-3 retrieval accuracy</dt><dd>97.87%</dd></div><div><dt data-i18n="p3_m3">intent-routing accuracy</dt><dd>96.43%</dd></div></dl>
+<div class="tags"><span class="tag">RAG</span><span class="tag">ReAct</span><span class="tag">Chroma</span><span class="tag">Firebase</span></div>
+<div class="links2"><a class="ghb" href="https://github.com/MawadhAloufi2/Murshed-Smart-Assistant-System-for-Student-Guidance-Automtion" rel="noopener" target="_blank"><svg aria-hidden="true" fill="currentColor" height="16" viewbox="0 0 16 16" width="16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>GitHub</a></div>
+</div>
+    </div>
+  </div></article>
+  <article class="proj" id="p-csync" style="--i:2"><div class="proj-in">
+    <div class="proj-top"><span class="pnum">02</span><span class="ptot">/ 04</span><span class="pline"></span></div>
+    <div class="proj-g">
+      <button class="shot" type="button"><img alt="C-Sync technology radar" loading="lazy" src="assets/c-sync.jpg"/><span class="zoom">⤢</span></button>
+      <div class="proj-b">
+<span class="badge" data-i18n="ty4">Agentic AI capstone</span>
+<div class="ptitle"><span class="plogo dark"><img src="assets/logo-csync.svg" alt="C-Sync logo" width="46" height="46"></span><h3 class="pn">C-Sync</h3></div>
+<p class="desc" data-i18n="p4_d">A six-agent system that helps a course keep up with fast-changing technology, with the instructor still in control.</p>
+<p class="role2"><span class="rl" data-i18n="myrole">My role:</span> <span data-i18n="p4_r">data ingestion, hybrid RAG curriculum retrieval with ChromaDB and LangChain, and the curriculum agent.</span><span class="rn" data-i18n="teamnote">Team project. The numbers below are the team's results.</span></p>
+<dl class="mx"><div><dt data-i18n="p4_m1">signals collected</dt><dd>74</dd></div><div><dt data-i18n="p4_m2">trends found</dt><dd>57</dd></div><div><dt data-i18n="p4_m3">recommendations</dt><dd>29</dd></div></dl>
+<div class="tags"><span class="tag">LangChain</span><span class="tag">ChromaDB</span><span class="tag">Hybrid RAG</span><span class="tag">Multi-agent</span></div>
+<div class="links2"><a class="ghb" href="https://github.com/ruyuf7/C-Sync" rel="noopener" target="_blank"><svg aria-hidden="true" fill="currentColor" height="16" viewbox="0 0 16 16" width="16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>GitHub</a></div>
+</div>
+    </div>
+  </div></article>
+  <article class="proj" id="p-saudi" style="--i:3"><div class="proj-in">
+    <div class="proj-top"><span class="pnum">03</span><span class="ptot">/ 04</span><span class="pline"></span></div>
+    <div class="proj-g">
+      <button class="shot" type="button"><img alt="Saudi Development Projects dashboard in Tableau" src="assets/saudi-projects.png"/><span class="zoom">⤢</span></button>
+      <div class="proj-b"><span class="badge">Tableau · Python</span><h3 class="pn" data-i18n="p1_t">Saudi Development Projects</h3><p class="sub2" data-i18n="p1_s">Data quality audit and an interactive dashboard</p><p class="desc" data-i18n="p1_d">Each row in the dataset was a project and sector pair, not a project. I merged the repeated rows, standardized the regions, and built a Tableau dashboard with a map, filters and the at-risk share by region. 18% of projects are at risk; among regions with 40+ projects, Qassim is highest at 33%.</p><dl class="mx"><div><dt data-i18n="p1_m1">rows in the raw data</dt><dd>2,182</dd></div><div><dt data-i18n="p1_m2">unique projects</dt><dd>1,530</dd></div><div><dt data-i18n="p1_m3">repeated rows merged</dt><dd>652</dd></div></dl><div class="tags"><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">Tableau</span><span class="tag">EDA</span></div><div class="links2"><a class="ghb" href="https://github.com/ruyuf7/saudi-projects-tableau-dashboard" rel="noopener" target="_blank"><svg aria-hidden="true" fill="currentColor" height="16" viewbox="0 0 16 16" width="16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>GitHub</a></div></div>
+    </div>
+  </div></article>
+  <article class="proj" id="p-helpdesk" style="--i:4"><div class="proj-in">
+    <div class="proj-top"><span class="pnum">04</span><span class="ptot">/ 04</span><span class="pline"></span></div>
+    <div class="proj-g">
+      <button class="shot" type="button"><img alt="HelpDesk360 dashboard in Power BI" loading="lazy" src="assets/helpdesk360.png"/><span class="zoom">⤢</span></button>
+      <div class="proj-b">
+<span class="badge">Power BI · DAX</span>
+<h3 class="pn">HelpDesk360</h3>
+<p class="sub2" data-i18n="p2_s">Support performance dashboard</p>
+<p class="desc" data-i18n="p2_d">A Power BI dashboard over 66,691 support tickets. The average resolution time looked like 770 days, but the median was 34.9, because a few extreme tickets pulled the mean up.</p>
+<dl class="mx"><div><dt data-i18n="p2_m1">support tickets</dt><dd>66,691</dd></div><div><dt data-i18n="p2_m2">resolution rate</dt><dd>98.7%</dd></div><div><dt data-i18n="p2_m3">median days to resolve (mean: 770)</dt><dd>34.9</dd></div></dl>
+<div class="tags"><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Power Query</span></div>
+<div class="links2"><a class="ghb" href="https://github.com/ruyuf7/HelpDesk360-PowerBI-Dashboard" rel="noopener" target="_blank"><svg aria-hidden="true" fill="currentColor" height="16" viewbox="0 0 16 16" width="16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>GitHub</a></div>
+</div>
+    </div>
+  </div></article>
+  </div>
+</div></section>
+
+<section id="process"><div class="wrap">
+  <div class="sh reveal"><h2 data-i18n="h_process">How I work</h2><p data-i18n="process_sub">The same steps, whether the output is a dashboard or an AI agent.</p></div>
+  <div class="steps">
+    <div class="step reveal"><h3 data-i18n="s1_t">Understand the question</h3><p data-i18n="s1_d">Start from the decision the analysis should support.</p></div>
+    <div class="step reveal"><h3 data-i18n="s2_t">Explore</h3><p data-i18n="s2_d">Check the grain, duplicates, missing values and coverage first.</p></div>
+    <div class="step reveal"><h3 data-i18n="s3_t">Clean & validate</h3><p data-i18n="s3_d">Fix the data and confirm the numbers before and after.</p></div>
+    <div class="step reveal"><h3 data-i18n="s4_t">Analyze & measure</h3><p data-i18n="s4_d">Pick the right measure, like the median when outliers distort the mean.</p></div>
+    <div class="step reveal"><h3 data-i18n="s5_t">Show & decide</h3><p data-i18n="s5_d">Show what matters, with the limits of the data stated clearly.</p></div>
+  </div>
+</div></section>
+
+<section id="experience" class="alt"><div class="wrap">
+  <div class="sh reveal"><h2 data-i18n="h_exp">Experience</h2><p data-i18n="exp_sub">Real data, real stakeholders.</p></div>
+  <div class="jobs">
+    <div class="job reveal"><span class="when" data-i18n="j1_w">Apr – Jun 2026</span><div><h3 data-i18n="j1_t">Data Analyst · Seasonal</h3><p class="co"><img class="lg lg-ik" src="assets/logo-ikram.png" alt="" width="29" height="32"><span data-i18n="j1_c">Ekram Al-Daif Company</span></p><ul>
+      <li data-i18n="j1_1">Analyzed 35,000+ pilgrim survey responses and delivered KPI reports that informed management decisions during the 2026 Hajj season.</li>
+      <li data-i18n="j1_2">Built 5+ Power BI dashboards tracking pilgrim movement, satisfaction, hotel allocation and employee performance, giving management a single view of daily operations.</li>
+      <li data-i18n="j1_3">Cleaned and transformed survey and operational data with Excel and Power Query, and presented findings to management in executive reports.</li></ul></div></div>
+    <div class="job reveal"><span class="when" data-i18n="j2_w">Mar – Aug 2025</span><div><h3 data-i18n="j2_t">Data Analyst · Co-op</h3><p class="co"><img class="lg lt" src="assets/logo-moasherat.png" alt="" width="85" height="32"><img class="lg dk" src="assets/logo-moasherat-white.png" alt="" width="85" height="32"><span data-i18n="j2_c">Moasherat for Business Consulting</span></p><ul>
+      <li data-i18n="j2_1">Developed 20+ Power BI dashboards and 30+ analytical reports for government stakeholders on Hajj and Umrah consulting projects.</li>
+      <li data-i18n="j2_2">Automated recurring reports with SQL, Excel and Power Query, reducing manual preparation work.</li>
+      <li data-i18n="j2_3">Designed surveys and ran data quality checks and statistical analysis on responses collected by field teams.</li></ul></div></div>
+  </div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <div class="sh reveal"><h2 data-i18n="h_skills">Skills & education</h2><p data-i18n="skills_sub">From spreadsheets to agents.</p></div>
+  <p class="key"><i></i><span data-i18n="chip_key">Highlighted: used in a project or job on this page.</span></p>
+  <div class="grid2">
+    <div class="col">
+      <div class="box reveal"><h3 data-i18n="sk1">Data Analysis & BI</h3><div class="chips"><span class="c u">Power BI</span><span class="c u">DAX</span><span class="c u">Power Query</span><span class="c u">Excel</span><span class="c u">Tableau</span><span class="c u">SQL</span><span class="c u">KPI reporting</span><span class="c u">Report automation</span><span class="c u">Data quality</span><span class="c u">Statistical analysis</span><span class="c u">Survey design</span></div></div>
+      <div class="box reveal"><h3 data-i18n="sk2">Programming & Big Data</h3><div class="chips"><span class="c u">Python</span><span class="c u">pandas</span><span class="c">NumPy</span><span class="c">PySpark</span><span class="c">Hadoop (HDFS)</span><span class="c">Docker</span><span class="c">REST APIs</span><span class="c">Git</span><span class="c">GitHub</span><span class="c u">Firebase</span></div></div>
+      <div class="box reveal"><h3 data-i18n="sk3">AI & Machine Learning</h3><div class="chips"><span class="c u">RAG</span><span class="c u">LLMs</span><span class="c u">AI agents</span><span class="c u">LangChain</span><span class="c u">ChromaDB</span><span class="c">Machine Learning</span><span class="c">Deep Learning</span><span class="c">NLP</span><span class="c">Scikit-learn</span><span class="c">TensorFlow</span><span class="c">PyTorch</span></div></div>
+      <div class="box reveal"><h3 data-i18n="sk4">Ways of working</h3><div class="chips"><span class="c u">Executive report writing</span><span class="c">Cross-functional collaboration</span><span class="c">Problem solving</span><span class="c">Agile</span></div></div>
+    </div>
+    <div class="box reveal">
+      <h3 data-i18n="edu_h">Education & training</h3>
+      <div class="edu">
+        <div class="ei"><div><b data-i18n="e1_t">B.Sc. in Data Science</b><span data-i18n="e1_s">Umm Al-Qura University · Excellent with Honors</span><a class="elink" href="#p-murshid"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span data-i18n="e1_l">Graduation project: Murshid</span></a></div><span class="yr">2022 – 2026</span></div>
+        <div class="ei"><div><b data-i18n="e2_t">Agentic AI Bootcamp (280 h)</b><span>Saudi Digital Academy & WeCloudData</span><a class="elink" href="#p-csync"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span data-i18n="e2_l">Capstone: C-Sync</span></a></div><span class="yr" data-i18n="e2_w">Aug – Oct 2026</span></div>
+        <div class="ei"><div><b data-i18n="e3_t">Data Analyst in Power BI (50 h)</b><span>DataCamp</span></div><span class="yr" data-i18n="e3_w">Jun 2026</span></div>
+        <div class="ei"><div><b data-i18n="e4_t">Python for Data Science, AI & Development (24 h)</b><span>IBM</span></div><span class="yr" data-i18n="e4_w">Jun 2025</span></div>
+        <div class="ei"><div><b data-i18n="lang_h">Languages</b><span data-i18n="lang_s">Arabic · English</span></div></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap ct">
+  <div class="reveal">
+    <div class="big" data-i18n="h_contact">Got data?<br><span>Let's talk.</span></div>
+    <p class="lead" data-i18n="c_lead">Open to Data Science, Data Analyst, BI and AI roles.</p>
+    <div class="mailrow"><a class="mail" href="mailto:ruyuf.fm@gmail.com">ruyuf.fm@gmail.com</a><button class="copy" id="copy" data-i18n="copy">Copy</button></div>
+  </div>
+  <div class="cl reveal">
+    <a href="https://www.linkedin.com/in/reyouf-almajnooni" target="_blank" rel="noopener"><span>LinkedIn</span><span>↗</span></a>
+    <a href="https://github.com/ruyuf7" target="_blank" rel="noopener"><span>GitHub</span><span>↗</span></a>
+    <a href="mailto:ruyuf.fm@gmail.com"><span data-i18n="email">Email</span><span>↗</span></a>
+    <a href="https://drive.google.com/file/d/1DJHXLahUkWskGpg3IzuZ-cbhnHbcF_p3/view" target="_blank" rel="noopener"><span data-i18n="cv">Download CV</span><span>↓</span></a>
+  </div>
+</div></section>
+</main>
+<div class="lb" id="lb" role="dialog" aria-modal="true"><button aria-label="Close">×</button><img alt=""></div>
+<footer><div class="wrap"><span>© 2027 <span data-i18n="name">Ruyuf Almajnooni</span></span><a href="#top" data-i18n="top">Back to top ↑</a></div></footer>
+
+<script>
+const AR={
+name:"ريوف المجنوني",nav_work:"الأعمال",nav_process:"منهجيتي",nav_exp:"الخبرات",nav_skills:"المهارات",nav_contact:"تواصل",
+status:"متاحة للعمل · السعودية",hello:"ريوف <em>المجنوني</em>",role:"عالمة بيانات · BI · Agentic AI",
+intro:"خريجة علم بيانات من جامعة أم القرى. سلّمت كمحللة بيانات أكثر من 25 داشبورد Power BI و30 تقريراً، وأبني أنظمة RAG ووكلاء ذكاء اصطناعي باللغة العربية.",
+cta_work:"تصفّح أعمالي",cta_contact:"تواصل معي",cv:"تحميل السيرة الذاتية",nav_cv:"السيرة ↓",
+pl1_t:"تحليل البيانات",pl1_d:"رد استبيان حوّلتها إلى تقارير KPI",
+pl2_t:"BI والداشبوردات",pl2_d:"داشبوردات Power BI بنيتها وأراجعها بانتظام",
+pl3_t:"Agentic AI",pl3_d:"مستنداً في قاعدة معرفة بنيتها لمرشد أكاديمي متعدد الوكلاء",
+h_work:"أعمال مختارة",work_sub:"من بيانات خام إلى قرار.",view:"عرض المشروع ↗",
+p1_t:"المشاريع التنموية في السعودية",p1_s:"فحص جودة البيانات وداشبورد تفاعلي",
+p1_d:"كل صف في البيانات كان يمثل مشروعاً وقطاعاً، لا مشروعاً واحداً. دمجت الصفوف المكررة، ووحدت أسماء المناطق، وبنيت داشبورد Tableau فيه خريطة وفلاتر ونسبة المشاريع المتعثرة في كل منطقة. 18% من المشاريع متعثرة، وبين المناطق التي فيها 40 مشروعاً فأكثر، القصيم الأعلى بنسبة 33%.",
+p1_m1:"صفاً في البيانات الخام",p1_m2:"مشروعاً فعلياً",p1_m3:"صفاً مكرراً تم دمجه",
+p3_d:"مرشد أكاديمي عربي متعدد الوكلاء يجيب عن أسئلة الطلاب حول الخطة الدراسية واللوائح، ويستخدم سجلاتهم لإرشاد شخصي في المعدل والساعات والمقررات.",
+p3_r:"استخراج قاعدة المعرفة والتحقق منها وهيكلتها، وبناء مسار نشر البيانات ووكيل المعرفة، واختبار النظام.",
+p3_m1:"مستنداً في قاعدة المعرفة",p3_m2:"دقة الاسترجاع (أفضل 3)",p3_m3:"دقة توجيه النوايا",
+p4_d:"نظام من ستة وكلاء يساعد المقرر على مواكبة التقنيات سريعة التغير، مع بقاء القرار بيد الأستاذ.",
+p4_r:"إدخال البيانات، واسترجاع المناهج بـ Hybrid RAG باستخدام ChromaDB و LangChain، ووكيل المناهج.",
+p4_m1:"إشارة تم جمعها",p4_m2:"توجهاً تم رصده",p4_m3:"توصية",
+p2_d:"داشبورد Power BI على 66,691 تذكرة دعم فني. متوسط مدة الحل بدا 770 يوماً، لكن الوسيط كان 34.9 فقط، لأن تذاكر قليلة متطرفة رفعت المتوسط.",
+e1_l:"مشروع التخرج: مُرشد",e2_l:"المشروع الختامي: C-Sync",myrole:"دوري:",teamnote:"مشروع فريق. الأرقام أدناه نتائج الفريق.",p2_s:"داشبورد أداء الدعم الفني",p2_m1:"تذكرة دعم",p2_m2:"نسبة الحل",p2_m3:"الوسيط لأيام الحل (المتوسط: 770)",p3_t:"مُرشد",ty3:"مشروع التخرج",ty4:"مشروع Agentic AI الختامي",
+p1_x:"<strong>2,182</strong> صفاً ← <strong>1,530</strong> مشروعاً فعلياً",
+p2_x:"المتوسط قال <strong>770</strong> يوماً. الوسيط: <strong>35</strong>.",
+p3_x:"<strong>376</strong> مستنداً ← مرشد أكاديمي عربي بدقة توجيه <strong>96.43%</strong>",
+p3_my:"دوري: قاعدة المعرفة، مسار البيانات، وكيل المعرفة، والاختبار.",
+p4_x:"<strong>74</strong> إشارة ← <strong>29</strong> توصية للمنهج",
+p4_my:"دوري: إدخال البيانات، Hybrid RAG، ووكيل المناهج.",
+h_process:"منهجيتي",process_sub:"نفس الخطوات، سواء كان الناتج داشبورد أو وكيل ذكاء اصطناعي.",
+s1_t:"أفهم السؤال",s1_d:"أبدأ من القرار الذي يجب أن يدعمه التحليل.",
+s2_t:"أستكشف",s2_d:"أتحقق أولاً من الـ grain والتكرار والقيم الناقصة والتغطية.",
+s3_t:"أنظف وأتحقق",s3_d:"أصلح البيانات وأتأكد من الأرقام قبل وبعد.",
+s4_t:"أحلل وأقيس",s4_d:"أختار المقياس المناسب، مثل الوسيط عندما تشوّه القيم الشاذة المتوسط.",
+s5_t:"أعرض وأوصي",s5_d:"أعرض المهم، وأوضح حدود البيانات بصراحة.",
+h_exp:"الخبرات",exp_sub:"بيانات حقيقية، وأصحاب قرار حقيقيون.",
+j1_t:"محللة بيانات · موسمي",j1_c:"شركة إكرام الضيف للسياحة",j1_w:"أبريل – يونيو 2026",
+j1_1:"حللت أكثر من 35,000 إجابة استبيان للحجاج، وقدمت تقارير مؤشرات أداء دعمت قرارات الإدارة في موسم حج 2026.",
+j1_2:"بنيت أكثر من 5 داشبوردات Power BI تتابع حركة الحجاج ورضاهم وتوزيع الفنادق وأداء الموظفين، لتعطي الإدارة صورة واحدة عن العمليات اليومية.",
+j1_3:"نظفت بيانات الاستبيانات والعمليات وحولتها بـ Excel و Power Query، وعرضت النتائج على الإدارة في تقارير تنفيذية.",
+j2_t:"محللة بيانات · تدريب تعاوني",j2_c:"مؤشرات لخدمات الأعمال",j2_w:"مارس – أغسطس 2025",
+j2_1:"طورت أكثر من 20 داشبورد Power BI و30 تقريراً تحليلياً لجهات حكومية في مشاريع استشارية للحج والعمرة.",
+j2_2:"أتمتت التقارير الدورية بـ SQL و Excel و Power Query، مما قلل العمل اليدوي في إعدادها.",
+j2_3:"صممت استبيانات، وأجريت فحوصات جودة البيانات والتحليل الإحصائي على الردود التي جمعتها الفرق الميدانية.",
+h_skills:"المهارات والتعليم",skills_sub:"من الجداول إلى الوكلاء الأذكياء.",chip_key:"المميّزة: استخدمتها في مشروع أو وظيفة في هذه الصفحة.",
+sk1:"تحليل البيانات و BI",sk2:"البرمجة والبيانات الضخمة",sk3:"الذكاء الاصطناعي وتعلم الآلة",
+sk4:"أسلوب العمل",edu_h:"التعليم والتدريب",e1_t:"بكالوريوس علم البيانات",e1_s:"جامعة أم القرى · امتياز مع مرتبة الشرف",
+e2_t:"معسكر Agentic AI (280 ساعة)",e2_w:"أغسطس – أكتوبر 2026",e3_t:"Data Analyst in Power BI (50 ساعة)",e3_w:"يونيو 2026",
+e4_t:"Python for Data Science, AI & Development (24 ساعة)",e4_w:"يونيو 2025",lang_h:"اللغات",lang_s:"العربية · الإنجليزية",
+h_contact:"لديك بيانات؟<br><span>لنتحدث.</span>",c_lead:"متاحة لوظائف علم البيانات وتحليل البيانات و BI والذكاء الاصطناعي.",copy:"نسخ",email:"الإيميل",top:"للأعلى ↑"
+};
+const EN={};document.querySelectorAll('[data-i18n]').forEach(e=>{EN[e.dataset.i18n]??=e.innerHTML});
+const root=document.documentElement,qs=new URLSearchParams(location.search);
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+function setLang(l){
+  const d=l==='ar'?AR:EN;
+  document.querySelectorAll('[data-i18n]').forEach(e=>{const v=d[e.dataset.i18n];if(v!==undefined)e.innerHTML=v});
+  root.lang=l;root.dir=l==='ar'?'rtl':'ltr';
+  document.getElementById('lang').textContent=l==='ar'?'EN':'عربي';
+  document.title=l==='ar'?'ريوف المجنوني · عالمة بيانات':'Ruyuf Almajnooni · Data Scientist';
+  store.set('lang',l);
+}
+function curTheme(){return root.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
+if(qs.get('theme'))root.dataset.theme=qs.get('theme');else if(store.get('theme'))root.dataset.theme=store.get('theme');
+document.getElementById('theme').onclick=()=>{const t=curTheme()==='dark'?'light':'dark';root.dataset.theme=t;store.set('theme',t)};
+document.getElementById('lang').onclick=()=>setLang(root.lang==='ar'?'en':'ar');
+document.getElementById('copy').onclick=async e=>{try{await navigator.clipboard.writeText('ruyuf.fm@gmail.com');e.target.textContent=root.lang==='ar'?'تم ✓':'Copied ✓'}catch(_){}};
+
+/* header, menu, active link */
+const hdr=document.querySelector('header'),mnav=document.getElementById('mnav'),menu=document.getElementById('menu');
+mnav.innerHTML=document.querySelector('.links').innerHTML;
+const onScroll=()=>hdr.classList.toggle('scrolled',scrollY>8);onScroll();addEventListener('scroll',onScroll,{passive:true});
+menu.onclick=()=>{const o=hdr.classList.toggle('open');menu.setAttribute('aria-expanded',o)};
+mnav.addEventListener('click',e=>{if(e.target.closest('a'))hdr.classList.remove('open')});
+const navLinks=[...document.querySelectorAll('.links a,.mnav a')];
+const navIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)navLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>navIO.observe(s));
+
+
+/* stack: earlier cards shrink as the next one slides over */
+const projs=[...document.querySelectorAll('.proj')];
+const mqS=matchMedia('(min-width:901px) and (min-height:720px)');
+function stackFx(){projs.forEach((p,i)=>{const n=projs[i+1],inn=p.firstElementChild;
+  if(!mqS.matches||!n){inn.style.removeProperty('--sc');inn.style.removeProperty('--br');return}
+  const r=n.getBoundingClientRect(),top=p.getBoundingClientRect().top,t=Math.min(1,Math.max(0,(innerHeight-r.top)/(innerHeight-top)));
+  inn.style.setProperty('--sc',(1-t*.06).toFixed(4));inn.style.setProperty('--br',(1-t*.12).toFixed(4));})}
+addEventListener('scroll',stackFx,{passive:true});addEventListener('resize',stackFx);stackFx();
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(e=>{const p=e.parentElement;if(p.classList.contains('pillars')||p.classList.contains('steps'))e.style.transitionDelay=[...p.children].indexOf(e)*90+'ms';io.observe(e)});
+if(qs.get('static'))document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in'));
+
+/* lightbox */
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+document.querySelectorAll('.shot').forEach(b=>b.onclick=()=>{const i=b.querySelector('img');lbi.src=i.src;lbi.alt=i.alt;lb.classList.add('on');lb.querySelector('button').focus()});
+lb.onclick=()=>lb.classList.remove('on');
+addEventListener('keydown',e=>{if(e.key==='Escape'){lb.classList.remove('on');hdr.classList.remove('open')}});
+
+
+setLang(qs.get('lang')||store.get('lang')||'en');
+</script>
+</body>
+</html>
