@@ -123,6 +123,89 @@ html[lang="ar"] .hmono{right:auto;left:-4vw}
 .plogo.dark{background:#0E1322;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
 .plogo.dark img{width:120%;height:120%}
 .proj:target .proj-in{animation:flash 1.6s ease}
+
+/* social icon row */
+.soc{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.soc a{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--soft);color:var(--fg);border:1px solid var(--line);transition:transform .2s,background .2s,color .2s}
+.soc a:hover{transform:translateY(-2px);background:var(--accent);color:var(--bg)}
+.contact .soc{margin-top:26px}
+.contact .soc a{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);color:#ECECEA}
+.contact .soc a:hover{background:#B8BDA9;color:#1C1F24}
+.soc a{position:relative}
+.soc a.cpmail::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);white-space:nowrap;font:500 12px var(--font);padding:5px 10px;border-radius:8px;background:#ECECEA;color:#1C1F24;opacity:0;pointer-events:none;transition:opacity .2s}
+.soc a.cpmail.done::after{opacity:1}
+
+/* education first and large, skills compact */
+.grid2.eg{grid-template-columns:1.2fr .8fr;align-items:start}
+.edubox{padding:34px 36px}
+.edubox h3{font-size:20px;margin-bottom:22px}
+.edubox .ei{padding-block:18px}
+.edubox .ei b{font-size:17px}
+.edubox .ei span{font-size:14.5px}
+.edubox .ei:first-of-type b{font-size:19px}
+.skcol{gap:14px}
+.skcol .box{padding:16px 18px;border-radius:16px}
+.skcol .box h3{font-size:14px;margin-bottom:10px}
+.skcol .chips{gap:6px}
+.skcol .c{font-size:12.5px;padding:4px 11px}
+@media (max-width:980px){.grid2.eg{grid-template-columns:1fr}.edubox{padding:24px 22px}}
+
+/* ---- motion ---- */
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes drift{to{background-position:46px 46px}}
+.hin>*{opacity:0;animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+.hin>*:nth-child(1){animation-delay:.05s}.hin>*:nth-child(2){animation-delay:.15s}.hin>*:nth-child(3){animation-delay:.3s}
+.hin>*:nth-child(4){animation-delay:.42s}.hin>*:nth-child(5){animation-delay:.54s}.hin>*:nth-child(6){animation-delay:.66s}
+.hin .soc a{opacity:0;animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards}
+.hin .soc a:nth-child(1){animation-delay:.75s}.hin .soc a:nth-child(2){animation-delay:.83s}.hin .soc a:nth-child(3){animation-delay:.91s}.hin .soc a:nth-child(4){animation-delay:.99s}
+.hgrid{animation:drift 14s linear infinite}
+.hmono{opacity:0;animation:fadein 2.2s .3s ease forwards}
+.hmono-p{position:absolute;inset:0;pointer-events:none;will-change:transform}
+.sh h2::before{transform:scaleX(0);transform-origin:var(--o,left);transition:transform .9s .2s cubic-bezier(.2,.7,.2,1)}
+html[lang="ar"] .sh h2::before{--o:right}
+.sh.in h2::before{transform:scaleX(1)}
+.chips .c{opacity:0;transform:translateY(8px);transition:opacity .45s,transform .45s cubic-bezier(.2,.7,.2,1),background .2s;transition-delay:calc(var(--k,0) * 35ms + .15s)}
+.box.in .chips .c{opacity:1;transform:none}
+.job{transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .3s}
+.job:hover,.step:hover{border-color:var(--accent);box-shadow:0 18px 40px -28px rgba(28,31,36,.4)}
+.step:hover{transform:translateY(-4px)}
+.soc a:active{transform:scale(.94)}
+.btn{transition:transform .2s,background .2s,box-shadow .2s}
+.btn.primary:hover{box-shadow:0 12px 26px -12px rgba(184,189,169,.6)}
+.proj .shot img{transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.mx dd{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion: reduce){.hin>*,.hin .soc a,.hmono{opacity:1}.chips .c{opacity:1;transform:none}.sh h2::before{transform:none}}
+/* contact form */
+.cform{display:grid;gap:16px;background:#121418;border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:28px}
+.cform label{display:grid;gap:8px;font-size:14px;color:#ECECEA;font-weight:500}
+.cform input,.cform textarea{width:100%;font:300 15px var(--font);color:#ECECEA;background:#1B1E23;border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:13px 15px;resize:vertical;transition:border-color .2s}
+.cform input::placeholder,.cform textarea::placeholder{color:#7C7F78}
+.cform input:focus,.cform textarea:focus{outline:none;border-color:#B8BDA9}
+.cform .bad{border-color:#D98B7A}
+.fsend{margin-top:4px;padding:14px;border:0;border-radius:14px;background:#B8BDA9;color:#1C1F24;font:600 15px var(--font);cursor:pointer;transition:background .2s,transform .2s}
+.fsend:hover{background:#ECECEA;transform:translateY(-1px)}
+.hp{position:absolute;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none}
+.cform{position:relative}
+.fnote:empty{display:none}
+.fnote.ok{color:#9FD3A8;font-weight:500}
+.fnote.err{color:#E5A396;font-weight:500}
+.fsend:disabled{opacity:.6;cursor:wait}
+.fnote{font-size:12.5px;color:#8E918A;text-align:center;font-weight:300}
+.ct{align-items:center}
+/* floating pill header on small screens */
+@media (max-width:980px){
+  header,header:not(.scrolled):not(.open){--bg:#1C1F24;--card:#272B31;--fg:#ECECEA;--muted:#A9ABA3;--line:#353A42;--accent:#B8BDA9;--soft:#30352E;color:var(--fg);position:fixed;top:10px;left:12px;right:12px;background:rgba(17,19,22,.92);border:1px solid rgba(255,255,255,.08);border-radius:22px;box-shadow:0 14px 34px -14px rgba(0,0,0,.55)}
+  header.scrolled,header.open{border-color:rgba(255,255,255,.08)}
+  header .wrap{padding-inline:12px 10px}
+  nav{height:60px}
+  .brand span:last-child{white-space:nowrap;font-size:15px}
+  .tools{gap:6px}
+  .ib{height:36px;min-width:36px;padding:0 10px}
+  header.open .mnav{padding:2px 0 14px}
+  .herox .hero{padding-top:118px}
+  [id]{scroll-margin-top:90px}
+}
 /* pillars */
 .pillars{display:grid;gap:14px}
 .pillar{display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:var(--shadow);transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s}
@@ -340,9 +423,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 </nav><div class="mnav" id="mnav"></div></div></header>
 
 <main id="top">
-<section class="herox"><div class="hgrid" aria-hidden="true"></div><div class="hmono" aria-hidden="true">RA</div>
+<section class="herox"><div class="hgrid" aria-hidden="true"></div><div class="hmono-p" aria-hidden="true"><div class="hmono">RA</div></div>
 <div class="wrap hero">
-  <div class="reveal">
+  <div class="hin">
     <span class="kicker"><span class="dot"></span><span data-i18n="status">Open to work · Saudi Arabia</span></span>
     <h1 data-i18n="hello">Ruyuf <em>Almajnooni</em></h1>
     <p class="role" data-i18n="role">Data Scientist · BI · Agentic AI</p>
@@ -351,7 +434,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
       <a class="btn primary" href="#work" data-i18n="cta_work">See my work</a>
       <a class="btn ghost cvb" href="https://drive.google.com/file/d/1DJHXLahUkWskGpg3IzuZ-cbhnHbcF_p3/view" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span data-i18n="cv">Download CV</span></a>
     </div>
-    <a class="cv" href="#contact" data-i18n="cta_contact">Get in touch</a>
+    <div class="soc"><a href="https://github.com/ruyuf7" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg></a><a href="https://www.linkedin.com/in/reyouf-almajnooni" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.050 3.77-2.050 4.03 0 4.77 2.6 4.77 6v5.45h-4v-4.83c0-1.15-.02-2.64-1.6-2.64-1.62 0-1.86 1.25-1.86 2.55v4.92h-4z"/></svg></a><a href="mailto:ruyuf.fm@gmail.com" class="cpmail" aria-label="Copy email: ruyuf.fm@gmail.com" title="ruyuf.fm@gmail.com"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></a><a href="https://drive.google.com/file/d/1DJHXLahUkWskGpg3IzuZ-cbhnHbcF_p3/view" target="_blank" rel="noopener" aria-label="CV" title="CV"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></a></div>
   </div>
 </div>
 </section>
@@ -442,14 +525,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 <section id="skills"><div class="wrap">
   <div class="sh reveal"><h2 data-i18n="h_skills">Skills & education</h2><p data-i18n="skills_sub">From spreadsheets to agents.</p></div>
   <p class="key"><i></i><span data-i18n="chip_key">Highlighted: used in a project or job on this page.</span></p>
-  <div class="grid2">
-    <div class="col">
-      <div class="box reveal"><h3 data-i18n="sk1">Data Analysis & BI</h3><div class="chips"><span class="c u">Power BI</span><span class="c u">DAX</span><span class="c u">Power Query</span><span class="c u">Excel</span><span class="c u">Tableau</span><span class="c u">SQL</span><span class="c u">KPI reporting</span><span class="c u">Report automation</span><span class="c u">Data quality</span><span class="c u">Statistical analysis</span><span class="c u">Survey design</span></div></div>
-      <div class="box reveal"><h3 data-i18n="sk2">Programming & Big Data</h3><div class="chips"><span class="c u">Python</span><span class="c u">pandas</span><span class="c">NumPy</span><span class="c">PySpark</span><span class="c">Hadoop (HDFS)</span><span class="c">Docker</span><span class="c">REST APIs</span><span class="c">Git</span><span class="c">GitHub</span><span class="c u">Firebase</span></div></div>
-      <div class="box reveal"><h3 data-i18n="sk3">AI & Machine Learning</h3><div class="chips"><span class="c u">RAG</span><span class="c u">LLMs</span><span class="c u">AI agents</span><span class="c u">LangChain</span><span class="c u">ChromaDB</span><span class="c">Machine Learning</span><span class="c">Deep Learning</span><span class="c">NLP</span><span class="c">Scikit-learn</span><span class="c">TensorFlow</span><span class="c">PyTorch</span></div></div>
-      <div class="box reveal"><h3 data-i18n="sk4">Ways of working</h3><div class="chips"><span class="c u">Executive report writing</span><span class="c">Cross-functional collaboration</span><span class="c">Problem solving</span><span class="c">Agile</span></div></div>
-    </div>
-    <div class="box reveal">
+  <div class="grid2 eg">
+    <div class="box edubox reveal">
       <h3 data-i18n="edu_h">Education & training</h3>
       <div class="edu">
         <div class="ei"><div><b data-i18n="e1_t">B.Sc. in Data Science</b><span data-i18n="e1_s">Umm Al-Qura University · Excellent with Honors</span><a class="elink" href="#p-murshid"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span data-i18n="e1_l">Graduation project: Murshid</span></a></div><span class="yr">2022 – 2026</span></div>
@@ -459,6 +536,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
         <div class="ei"><div><b data-i18n="lang_h">Languages</b><span data-i18n="lang_s">Arabic · English</span></div></div>
       </div>
     </div>
+    <div class="col skcol">
+      <div class="box reveal"><h3 data-i18n="sk1">Data Analysis & BI</h3><div class="chips"><span class="c u">Power BI</span><span class="c u">DAX</span><span class="c u">Power Query</span><span class="c u">Excel</span><span class="c u">Tableau</span><span class="c u">SQL</span><span class="c u">KPI reporting</span><span class="c u">Report automation</span><span class="c u">Data quality</span><span class="c u">Statistical analysis</span><span class="c u">Survey design</span></div></div>
+      <div class="box reveal"><h3 data-i18n="sk2">Programming & Big Data</h3><div class="chips"><span class="c u">Python</span><span class="c u">pandas</span><span class="c">NumPy</span><span class="c">PySpark</span><span class="c">Hadoop (HDFS)</span><span class="c">Docker</span><span class="c">REST APIs</span><span class="c">Git</span><span class="c">GitHub</span><span class="c u">Firebase</span></div></div>
+      <div class="box reveal"><h3 data-i18n="sk3">AI & Machine Learning</h3><div class="chips"><span class="c u">RAG</span><span class="c u">LLMs</span><span class="c u">AI agents</span><span class="c u">LangChain</span><span class="c u">ChromaDB</span><span class="c">Machine Learning</span><span class="c">Deep Learning</span><span class="c">NLP</span><span class="c">Scikit-learn</span><span class="c">TensorFlow</span><span class="c">PyTorch</span></div></div>
+      <div class="box reveal"><h3 data-i18n="sk4">Ways of working</h3><div class="chips"><span class="c u">Executive report writing</span><span class="c">Cross-functional collaboration</span><span class="c">Problem solving</span><span class="c">Agile</span></div></div>
+    </div>
   </div>
 </div></section>
 
@@ -467,13 +550,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
     <div class="big" data-i18n="h_contact">Got data?<br><span>Let's talk.</span></div>
     <p class="lead" data-i18n="c_lead">Open to Data Science, Data Analyst, BI and AI roles.</p>
     <div class="mailrow"><a class="mail" href="mailto:ruyuf.fm@gmail.com">ruyuf.fm@gmail.com</a><button class="copy" id="copy" data-i18n="copy">Copy</button></div>
+    <div class="soc"><a href="https://github.com/ruyuf7" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg></a><a href="https://www.linkedin.com/in/reyouf-almajnooni" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.050 3.77-2.050 4.03 0 4.77 2.6 4.77 6v5.45h-4v-4.83c0-1.15-.02-2.64-1.6-2.64-1.62 0-1.86 1.25-1.86 2.55v4.92h-4z"/></svg></a><a href="mailto:ruyuf.fm@gmail.com" class="cpmail" aria-label="Copy email: ruyuf.fm@gmail.com" title="ruyuf.fm@gmail.com"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></a><a href="https://drive.google.com/file/d/1DJHXLahUkWskGpg3IzuZ-cbhnHbcF_p3/view" target="_blank" rel="noopener" aria-label="CV" title="CV"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></a></div>
   </div>
-  <div class="cl reveal">
-    <a href="https://www.linkedin.com/in/reyouf-almajnooni" target="_blank" rel="noopener"><span>LinkedIn</span><span>↗</span></a>
-    <a href="https://github.com/ruyuf7" target="_blank" rel="noopener"><span>GitHub</span><span>↗</span></a>
-    <a href="mailto:ruyuf.fm@gmail.com"><span data-i18n="email">Email</span><span>↗</span></a>
-    <a href="https://drive.google.com/file/d/1DJHXLahUkWskGpg3IzuZ-cbhnHbcF_p3/view" target="_blank" rel="noopener"><span data-i18n="cv">Download CV</span><span>↓</span></a>
-  </div>
+  <form class="cform reveal" id="cform" novalidate>
+    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label><span data-i18n="f_name">Name</span><input name="name" required autocomplete="name" data-i18n-ph="f_name_ph" placeholder="Your name"></label>
+    <label><span data-i18n="f_email">Email</span><input name="email" type="email" required autocomplete="email" placeholder="you@company.com" dir="ltr"></label>
+    <label><span data-i18n="f_msg">Message</span><textarea name="msg" rows="5" required data-i18n-ph="f_msg_ph" placeholder="Tell me about the role or project"></textarea></label>
+    <button type="submit" class="fsend" data-i18n="f_send">Send</button>
+    <p class="fnote" id="fnote" role="status" aria-live="polite"></p>
+  </form>
 </div></section>
 </main>
 <div class="lb" id="lb" role="dialog" aria-modal="true"><button aria-label="Close">×</button><img alt=""></div>
@@ -526,14 +612,14 @@ sk1:"تحليل البيانات و BI",sk2:"البرمجة والبيانات �
 sk4:"أسلوب العمل",edu_h:"التعليم والتدريب",e1_t:"بكالوريوس علم البيانات",e1_s:"جامعة أم القرى · امتياز مع مرتبة الشرف",
 e2_t:"معسكر Agentic AI (280 ساعة)",e2_w:"أغسطس – أكتوبر 2026",e3_t:"Data Analyst in Power BI (50 ساعة)",e3_w:"يونيو 2026",
 e4_t:"Python for Data Science, AI & Development (24 ساعة)",e4_w:"يونيو 2025",lang_h:"اللغات",lang_s:"العربية · الإنجليزية",
-h_contact:"لديك بيانات؟<br><span>لنتحدث.</span>",c_lead:"متاحة لوظائف علم البيانات وتحليل البيانات و BI والذكاء الاصطناعي.",copy:"نسخ",email:"الإيميل",top:"للأعلى ↑"
+f_name:"الاسم",f_name_ph:"اسمك",f_email:"الإيميل",f_msg:"الرسالة",f_msg_ph:"تفاصيل الوظيفة أو المشروع",f_send:"إرسال",f_sending:"جارٍ الإرسال…",f_ok:"تم الإرسال، شكراً لك! سأرد عليك قريباً.",f_err:"ما وصلت الرسالة. جرّب مرة ثانية أو انسخ الإيميل.",h_contact:"لديك بيانات؟<br><span>لنتحدث.</span>",c_lead:"متاحة لوظائف علم البيانات وتحليل البيانات و BI والذكاء الاصطناعي.",copy:"نسخ",email:"الإيميل",top:"للأعلى ↑"
 };
-const EN={};document.querySelectorAll('[data-i18n]').forEach(e=>{EN[e.dataset.i18n]??=e.innerHTML});
+const EN={};document.querySelectorAll('[data-i18n]').forEach(e=>{EN[e.dataset.i18n]??=e.innerHTML});document.querySelectorAll('[data-i18n-ph]').forEach(e=>{EN[e.dataset.i18nPh]??=e.placeholder});
 const root=document.documentElement,qs=new URLSearchParams(location.search);
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 function setLang(l){
   const d=l==='ar'?AR:EN;
-  document.querySelectorAll('[data-i18n]').forEach(e=>{const v=d[e.dataset.i18n];if(v!==undefined)e.innerHTML=v});
+  document.querySelectorAll('[data-i18n]').forEach(e=>{const v=d[e.dataset.i18n];if(v!==undefined)e.innerHTML=v});document.querySelectorAll('[data-i18n-ph]').forEach(e=>{const v=d[e.dataset.i18nPh];if(v!==undefined)e.placeholder=v});
   root.lang=l;root.dir=l==='ar'?'rtl':'ltr';
   document.getElementById('lang').textContent=l==='ar'?'EN':'عربي';
   document.title=l==='ar'?'ريوف المجنوني · عالمة بيانات':'Ruyuf Almajnooni · Data Scientist';
@@ -564,6 +650,33 @@ function stackFx(){projs.forEach((p,i)=>{const n=projs[i+1],inn=p.firstElementCh
   const r=n.getBoundingClientRect(),top=p.getBoundingClientRect().top,t=Math.min(1,Math.max(0,(innerHeight-r.top)/(innerHeight-top)));
   inn.style.setProperty('--sc',(1-t*.06).toFixed(4));inn.style.setProperty('--br',(1-t*.12).toFixed(4));})}
 addEventListener('scroll',stackFx,{passive:true});addEventListener('resize',stackFx);stackFx();
+
+/* contact form: sends through Web3Forms to Ruyuf's inbox */
+const FT={en:{f_sending:'Sending…',f_ok:'Sent, thank you! I will get back to you soon.',f_err:"The message didn't go through. Please try again or copy the email."}};
+const ft=k=>root.lang==='ar'?AR[k]:FT.en[k];
+document.getElementById('cform').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,note=document.getElementById('fnote'),btn=f.querySelector('.fsend');let ok=true;
+  [f.elements.name,f.elements.email,f.elements.msg].forEach(x=>{const bad=!x.value.trim()||(x.type==='email'&&!/^\S+@\S+\.\S+$/.test(x.value));x.classList.toggle('bad',bad);if(bad)ok=false});
+  if(!ok)return;if(f.elements.botcheck.checked)return;
+  btn.disabled=true;note.className='fnote';note.textContent=ft('f_sending');
+  try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+    body:JSON.stringify({access_key:'90604387-839b-4f3c-90f3-9e378f643b16',subject:'Portfolio inquiry from '+f.elements.name.value.trim(),from_name:'ruyuf7.github.io',name:f.elements.name.value.trim(),email:f.elements.email.value.trim(),message:f.elements.msg.value.trim()})});
+    const j=await r.json().catch(()=>({}));if(!r.ok||!j.success)throw 0;
+    f.reset();note.className='fnote ok';note.textContent=ft('f_ok');}
+  catch(_){note.className='fnote err';note.textContent=ft('f_err');}
+  finally{btn.disabled=false}});
+
+/* motion: chip stagger index, parallax on the RA mark, count-up numbers */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches||qs.get('static');
+document.querySelectorAll('.chips').forEach(c=>[...c.children].forEach((x,i)=>x.style.setProperty('--k',i)));
+const hp=document.querySelector('.hmono-p');
+if(hp&&!RM)addEventListener('scroll',()=>{const y=scrollY;if(y<innerHeight*1.2)hp.style.transform='translateY('+(y*.25).toFixed(1)+'px)'},{passive:true});
+function countUp(el){const raw=el.textContent.trim(),m=raw.match(/^([^0-9]*)([0-9][0-9,]*\.?[0-9]*)(.*)$/);if(!m)return;
+  const num=parseFloat(m[2].replace(/,/g,'')),dec=(m[2].split('.')[1]||'').length,comma=m[2].includes(','),t0=performance.now(),D=1300;
+  const fmt=v=>{let s=v.toFixed(dec);if(comma)s=Number(s).toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});return m[1]+s+m[3]};
+  const step=t=>{const p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,3);el.textContent=fmt(num*e);if(p<1)requestAnimationFrame(step);else el.textContent=raw};
+  el.textContent=fmt(0);requestAnimationFrame(step)}
+if(!RM){const cio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){countUp(e.target);cio.unobserve(e.target)}}),{threshold:.6});
+  document.querySelectorAll('.mx dd').forEach(d=>cio.observe(d));}
 /* reveal */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(e=>{const p=e.parentElement;if(p.classList.contains('pillars')||p.classList.contains('steps'))e.style.transitionDelay=[...p.children].indexOf(e)*90+'ms';io.observe(e)});
